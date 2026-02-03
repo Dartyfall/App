@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Planejador de Viagem em Família</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Viagem de inverno • Estados Unidos</p>
+        <h1>Controle de gastos e checklist da família</h1>
+        <p class="subtitle">
+          Acompanhe preços, quanto já foi gasto, o que ainda falta pagar e as tarefas para a viagem com neve e montanhas.
+        </p>
+      </div>
+      <div class="hero-card">
+        <h2>Resumo financeiro</h2>
+        <div class="summary-grid">
+          <div>
+            <span>Total planejado</span>
+            <strong id="total-plan">US$ 0</strong>
+          </div>
+          <div>
+            <span>Já pago</span>
+            <strong id="total-paid">US$ 0</strong>
+          </div>
+          <div>
+            <span>Falta pagar</span>
+            <strong id="total-due">US$ 0</strong>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Custos planejados</h2>
+            <p>Adicione hospedagem, passagens, aluguel de carro, passeios e outras despesas.</p>
+          </div>
+          <button class="primary" id="open-cost">Adicionar custo</button>
+        </div>
+        <div class="table">
+          <div class="table-header">
+            <span>Item</span>
+            <span>Categoria</span>
+            <span>Valor</span>
+            <span>Status</span>
+            <span></span>
+          </div>
+          <div id="cost-list" class="table-body"></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Checklist da viagem</h2>
+            <p>Organize o que já está pronto e o que ainda falta fazer.</p>
+          </div>
+          <button class="primary" id="open-task">Adicionar tarefa</button>
+        </div>
+        <ul class="task-list" id="task-list"></ul>
+      </section>
+    </main>
+
+    <div class="modal" id="cost-modal" aria-hidden="true">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Novo custo</h3>
+          <button class="ghost" data-close="cost-modal">Fechar</button>
+        </div>
+        <form id="cost-form">
+          <label>
+            Item
+            <input type="text" name="name" placeholder="Ex: Hotel em Denver" required />
+          </label>
+          <label>
+            Categoria
+            <input type="text" name="category" placeholder="Ex: Hospedagem" required />
+          </label>
+          <label>
+            Valor (USD)
+            <input type="number" name="amount" placeholder="0.00" min="0" step="0.01" required />
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" name="paid" />
+            Já pago
+          </label>
+          <button type="submit" class="primary">Salvar custo</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal" id="task-modal" aria-hidden="true">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Nova tarefa</h3>
+          <button class="ghost" data-close="task-modal">Fechar</button>
+        </div>
+        <form id="task-form">
+          <label>
+            Descrição
+            <input type="text" name="title" placeholder="Ex: Comprar roupas térmicas" required />
+          </label>
+          <label>
+            Responsável
+            <input type="text" name="owner" placeholder="Ex: Família inteira" />
+          </label>
+          <label>
+            Data alvo
+            <input type="date" name="due" />
+          </label>
+          <button type="submit" class="primary">Salvar tarefa</button>
+        </form>
+      </div>
+    </div>
+
+    <footer>
+      <p>Todos os dados ficam salvos localmente no seu navegador.</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
